@@ -221,8 +221,19 @@
             <p class="text-center text-lg mb-2xl max-w-3xl mx-auto text-gray-dark">Soluciones completas de punto de venta con sistema de facturación SRI certificado para restaurantes, cafeterías y negocios de alimentos</p>
             
             <!-- Grid de Servicios -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg" data-animate="fade-up">
-                <!-- Servicio 1: Loyverse POS -->
+            <!-- Servicios principales -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg mb-lg max-w-5xl mx-auto" data-animate="fade-up">
+                <!-- Servicio principal: POS Ahora -->
+                <div class="card text-center hover:shadow-xl transition-all">
+                    <div class="mb-md">
+                        <img src="https://posahora.com/brand/posahora-terminal-hero-v2.png" alt="POS Ahora - Sistema de punto de venta con facturación electrónica SRI para restaurantes y comercios en Ecuador" class="w-full h-48 object-contain bg-gray-100 rounded-lg mb-md" loading="lazy" decoding="async">
+                    </div>
+                    <h3 class="text-lg font-bold mb-sm">POS Ahora</h3>
+                    <p class="text-sm text-gray-dark mb-md">Punto de venta para restaurantes y comercios: ventas, mesas, cocina, inventario y facturación electrónica SRI. Empieza gratis con 50 facturas al mes.</p>
+                    <a href="https://posahora.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm w-full">Conocer POS Ahora</a>
+                </div>
+
+                <!-- Servicio principal: Loyverse POS -->
                 <div class="card text-center hover:shadow-xl transition-all">
                     <div class="mb-md">
                         <img src="./Imagenes/loyverse facturacion electronica.png" alt="Software POS Loyverse con facturación electrónica integrada para negocios en Ecuador" class="w-full h-48 object-cover rounded-lg mb-md" loading="lazy" decoding="async">
@@ -231,7 +242,10 @@
                     <p class="text-sm text-gray-dark mb-md">Sistema POS Loyverse integrado con facturación electrónica certificada por el SRI. Ideal para restaurantes en Ecuador y Colombia.</p>
                     <a href="servicios/loyverse-facturacion-electronica.html" class="btn btn-primary btn-sm w-full">Conocer servicio</a>
                 </div>
+            </div>
 
+            <!-- Otros servicios -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg" data-animate="fade-up">
                 <!-- Servicio 2: Menú Digital -->
                 <div class="card text-center hover:shadow-xl transition-all">
                     <div class="mb-md">
@@ -573,6 +587,7 @@
                             <label for="interes" class="form-label text-white">¿Qué servicio te interesa? *</label>
                             <select id="interes" name="servicio" class="form-control" required aria-label="Selecciona tu área de interés">
                                 <option value="" disabled selected>Selecciona una opción</option>
+                                <option value="POS Ahora">POS Ahora</option>
                                 <option value="Loyverse + Facturación Electrónica">Loyverse + Facturación Electrónica</option>
                                 <option value="Menú Digital">Menú Digital</option>
                                 <option value="Video Wall">Video Wall</option>
