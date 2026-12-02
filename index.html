@@ -808,5 +808,67 @@
             }
         });
     </script>
+    <!-- Globo de invitación al chat (aparece a los 3 s; se oculta al abrir el chat o al cerrarlo con X) -->
+    <style>
+        #chat-teaser {
+            position: fixed; right: 96px; bottom: 30px; z-index: 9998;
+            background: #fff; color: #0F172A; border-radius: 14px; padding: 12px 34px 12px 14px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, .18); max-width: 250px; cursor: pointer;
+            font-family: Inter, system-ui, sans-serif; line-height: 1.3;
+            opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; pointer-events: none;
+        }
+        #chat-teaser.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        #chat-teaser::after {
+            content: ''; position: absolute; right: -7px; bottom: 22px; width: 14px; height: 14px;
+            background: #fff; transform: rotate(45deg); box-shadow: 3px -3px 6px rgba(15, 23, 42, .06);
+        }
+        #chat-teaser b { display: block; font-size: 15px; margin-bottom: 2px; }
+        #chat-teaser span { font-size: 13px; color: #475569; }
+        #chat-teaser .promo { display: block; margin-top: 4px; color: #2563EB; font-weight: 600; }
+        #chat-teaser button {
+            position: absolute; top: 6px; right: 8px; border: 0; background: none; color: #94A3B8;
+            font-size: 18px; line-height: 1; cursor: pointer; padding: 2px;
+        }
+        .chat-window-toggle.pulse { animation: chatPulse 2s infinite; }
+        @keyframes chatPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, .55); }
+            70% { box-shadow: 0 0 0 16px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        @media (max-width: 640px) { #chat-teaser { right: 86px; bottom: 24px; max-width: 200px; } }
+    </style>
+    <div id="chat-teaser" role="button" aria-label="Abrir el chat">
+        <button type="button" aria-label="Cerrar">&times;</button>
+        <b>¡Hola! 👋 ¿Te ayudo?</b>
+        <span>Chatea con nosotros e infórmate al instante.</span>
+        <span class="promo">🎁 Pregunta por la promo de lanzamiento</span>
+    </div>
+    <script>
+        (function () {
+            var teaser = document.getElementById('chat-teaser');
+            if (!teaser) return;
+            if (new Date() >= new Date('2027-01-01T00:00:00-05:00')) {
+                var p = teaser.querySelector('.promo'); if (p) p.remove();
+            }
+            var cerrado = false;
+            try { cerrado = sessionStorage.getItem('chatTeaserCerrado') === '1'; } catch (e) {}
+            function toggle() { return document.querySelector('.chat-window-toggle'); }
+            function ocultar(recordar) {
+                teaser.classList.remove('show');
+                var t = toggle(); if (t) t.classList.remove('pulse');
+                if (recordar) { try { sessionStorage.setItem('chatTeaserCerrado', '1'); } catch (e) {} }
+            }
+            function enganchar() {
+                var t = toggle();
+                if (!t) return setTimeout(enganchar, 500);
+                if (!cerrado) t.classList.add('pulse');
+                t.addEventListener('click', function () { ocultar(true); });
+            }
+            enganchar();
+            if (!cerrado) setTimeout(function () { teaser.classList.add('show'); }, 3000);
+            teaser.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); ocultar(true); });
+            teaser.addEventListener('click', function () { var t = toggle(); if (t) t.click(); ocultar(true); });
+        })();
+    </script>
 </body>
 </html>
